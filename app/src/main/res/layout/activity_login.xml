@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/app_background">
+
+    <ImageView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:importantForAccessibility="no"
+        android:scaleType="centerCrop"
+        android:src="@drawable/bg_boho_login" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_horizontal"
+        android:orientation="vertical"
+        android:padding="24dp">
+
+        <ImageView
+            android:layout_width="120dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="32dp"
+            android:adjustViewBounds="true"
+            android:contentDescription="@string/app_name"
+            android:src="@drawable/logo" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:fontFamily="@font/super_sunkissed"
+            android:text="@string/login_title"
+            android:textColor="@color/app_primary"
+            android:textSize="36sp" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:fontFamily="@font/cocogoose"
+            android:text="@string/login_subtitle"
+            android:textColor="@color/app_text"
+            android:textSize="13sp" />
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/tilEmail"
+            style="@style/Widget.Material3.TextInputLayout.OutlinedBox.Dense"
+            android:layout_width="263dp"
+            android:layout_height="49dp"
+            android:layout_marginTop="28dp"
+            android:hint="@string/hint_email"
+            app:boxStrokeColor="@color/app_primary"
+            app:hintTextColor="@color/app_primary">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/etEmail"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/cocogoose"
+                android:inputType="textEmailAddress"
+                android:textColor="@color/app_text"
+                android:textSize="10sp" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/tilPassword"
+            style="@style/Widget.Material3.TextInputLayout.OutlinedBox.Dense"
+            android:layout_width="263dp"
+            android:layout_height="53dp"
+            android:layout_marginTop="12dp"
+            android:hint="@string/hint_password"
+            app:boxStrokeColor="@color/app_primary"
+            app:endIconMode="password_toggle"
+            app:hintTextColor="@color/app_primary">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/etPassword"
+                android:layout_width="match_parent"
+                android:layout_height="41dp"
+                android:fontFamily="@font/cocogoose"
+                android:inputType="textPassword"
+                android:textColor="@color/app_text"
+                android:textSize="10sp" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <TextView
+            android:id="@+id/txtForgot"
+            android:layout_width="wrap_content"
+            android:layout_height="29dp"
+            android:layout_gravity="start"
+            android:fontFamily="@font/cocogoose"
+            android:paddingStart="30dp"
+            android:paddingBottom="8dp"
+            android:text="@string/btn_forgot"
+            android:textColor="@color/app_accent"
+            android:textSize="10sp"
+            android:textStyle="bold"
+            tools:ignore="RtlSymmetry" />
+
+        <Button
+            android:id="@+id/btnLogin"
+            android:layout_width="248dp"
+            android:layout_height="49dp"
+            android:backgroundTint="@color/app_primary"
+            android:fontFamily="@font/cocogoose"
+            android:text="@string/btn_login"
+            android:textColor="@color/app_on_primary"
+            android:textStyle="bold"            />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="30dp"
+            android:fontFamily="@font/cocogoose"
+            android:text="@string/no_account"
+            android:textColor="@color/app_text"
+            android:textSize="10sp" />
+
+        <Button
+            android:id="@+id/btnRegister"
+            style="@style/Widget.Material3.Button.OutlinedButton"
+            android:layout_width="246dp"
+            android:layout_height="50dp"
+            android:layout_marginTop="-3dp"
+            android:fontFamily="@font/cocogoose"
+            android:text="@string/btn_register"
+            android:textColor="@color/app_primary"
+            android:textStyle="bold"
+            app:strokeColor="@color/app_primary" />
+
+    </LinearLayout>
+</ScrollView>
+</FrameLayout>

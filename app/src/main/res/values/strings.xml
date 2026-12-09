@@ -1,0 +1,56 @@
+<resources>
+    <string name="app_name">PMIS</string>
+    <string name="tagline">Animation Studio Project Manager</string>
+
+    <!-- Hints (text inside empty boxes) -->
+    <string name="hint_name">Full name</string>
+    <string name="hint_email">Email</string>
+    <string name="hint_password">Password</string>
+    <string name="hint_confirm_password">Confirm password</string>
+    <string name="hint_new_password">New password</string>
+
+    <!-- Login -->
+    <string name="login_title">Welcome Back</string>
+    <string name="login_subtitle">Log in to manage your studio projects</string>
+    <string name="btn_login">Login</string>
+    <string name="btn_register">Register</string>
+    <string name="btn_forgot">Forgot Password?</string>
+    <string name="no_account">Don\'t have an account?</string>
+
+    <!-- Register -->
+    <string name="register_title">Create Account</string>
+    <string name="have_account">Already have an account?</string>
+
+    <!-- Forgot / Reset -->
+    <string name="forgot_title">Forgot Password</string>
+    <string name="forgot_subtitle">Enter your email and we will send a recovery link</string>
+    <string name="btn_send_link">Send Recovery Link</string>
+    <string name="reset_title">Reset Password</string>
+    <string name="btn_reset">Reset Password</string>
+    <string name="back_to_login">Back to Login</string>
+
+    <!-- Home -->
+    <string name="home_title">Dashboard</string>
+    <string name="module_projects">Projects</string>
+    <string name="module_tasks">Tasks</string>
+    <string name="module_team">Team</string>
+    <string name="module_schedule">Schedule</string>
+    <string name="module_reports">Reports</string>
+    <string name="module_settings">Settings</string>
+
+    <!-- Profile -->
+    <string name="profile_title">My Profile</string>
+    <string name="btn_logout">Logout</string>
+
+    <!-- Messages (Toast and errors) -->
+    <string name="err_required">This field is required</string>
+    <string name="err_email">Enter a valid email</string>
+    <string name="err_password_short">Password must be at least 6 characters</string>
+    <string name="err_password_mismatch">Passwords do not match</string>
+    <string name="err_login_failed">Wrong email or password</string>
+    <string name="msg_login_ok">Login successful</string>
+    <string name="msg_register_ok">Account created. Please log in</string>
+    <string name="msg_recovery_sent">Recovery link sent to your email</string>
+    <string name="msg_reset_ok">Password changed. Please log in</string>
+    <string name="msg_logged_out">You have been logged out</string>
+</resources>
