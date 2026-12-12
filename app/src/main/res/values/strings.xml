@@ -20,6 +20,7 @@
     <!-- Register -->
     <string name="register_title">Create Account</string>
     <string name="have_account">Already have an account?</string>
+    <string name="register_subtitle">Join Animora Studio today</string>
 
     <!-- Forgot / Reset -->
     <string name="forgot_title">Forgot Password</string>
@@ -53,4 +54,40 @@
     <string name="msg_recovery_sent">Recovery link sent to your email</string>
     <string name="msg_reset_ok">Password changed. Please log in</string>
     <string name="msg_logged_out">You have been logged out</string>
+
+    <!-- Home demo data -->
+    <string name="user_name">Alex Morgan</string>
+    <string name="home_subtitle">Here is what is on your plate today</string>
+    <string name="due_banner">Due soon: Moonlight Express animation, this Friday</string>
+    <string name="section_modules">Modules</string>
+    <string name="section_projects">My Assigned Projects</string>
+    <string name="proj1_name">Moonlight Express</string>
+    <string name="proj1_stage">Current stage: Animation</string>
+    <string name="proj2_name">Little Dino Diaries</string>
+    <string name="proj2_stage">Current stage: Storyboard</string>
+    <string name="proj3_name">Neon Samurai Pilot</string>
+    <string name="proj3_stage">Current stage: Editing</string>
+
+    <string name="msg_coming_soon">%1$s module is coming soon</string>
+
+    <!-- Project detail -->
+    <string name="btn_back">Back</string>
+    <string name="overall_progress">Overall progress</string>
+    <string name="section_stages">Production Progress</string>
+    <string name="section_team">Assigned Team</string>
+    <string name="stage_script">Script</string>
+    <string name="stage_storyboard">Storyboard</string>
+    <string name="stage_animation">Animation</string>
+    <string name="stage_editing">Editing</string>
+
+    <!-- Profile -->
+    <string name="label_email">Email</string>
+    <string name="label_role">Role</string>
+    <string name="label_department">Department</string>
+    <string name="label_projects">Assigned projects</string>
+    <string name="user_email">admin@animora.com</string>
+    <string name="user_role">Animator (Employee)</string>
+    <string name="user_department">2D Animation</string>
+    <string name="user_projects">3 projects</string>
+
 </resources>

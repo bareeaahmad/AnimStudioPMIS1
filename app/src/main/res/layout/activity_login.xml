@@ -7,14 +7,12 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/app_background">
-
     <ImageView
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:importantForAccessibility="no"
         android:scaleType="centerCrop"
         android:src="@drawable/bg_boho_login" />
-
     <ScrollView
         android:layout_width="match_parent"
         android:layout_height="match_parent"
@@ -67,7 +65,7 @@
                 android:id="@+id/etEmail"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:fontFamily="@font/cocogoose"
+                android:fontFamily="sans-serif"
                 android:inputType="textEmailAddress"
                 android:textColor="@color/app_text"
                 android:textSize="10sp" />
@@ -88,7 +86,7 @@
                 android:id="@+id/etPassword"
                 android:layout_width="match_parent"
                 android:layout_height="41dp"
-                android:fontFamily="@font/cocogoose"
+                android:fontFamily="sans-serif"
                 android:inputType="textPassword"
                 android:textColor="@color/app_text"
                 android:textSize="10sp" />
