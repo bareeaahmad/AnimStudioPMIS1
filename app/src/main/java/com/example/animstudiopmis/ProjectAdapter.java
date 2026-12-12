@@ -1,11 +1,12 @@
 package com.example.animstudiopmis;
 
 import android.view.LayoutInflater;
+import android.view.MenuInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageButton;
 import android.widget.TextView;
-import android.view.MenuInflater;
+
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -16,12 +17,12 @@ import java.util.ArrayList;
 public class ProjectAdapter extends RecyclerView.Adapter<ProjectAdapter.VH> {
 
     private ArrayList<Project> items = new ArrayList<>();
-
     private ItemActionListener<Project> listener;
 
     public void setListener(ItemActionListener<Project> listener) {
         this.listener = listener;
     }
+
     public void setData(ArrayList<Project> data) {
         items = data;
         notifyDataSetChanged();
@@ -47,9 +48,11 @@ public class ProjectAdapter extends RecyclerView.Adapter<ProjectAdapter.VH> {
         holder.txtStage.setText(FontUtil.withDigits("Current stage: " + p.getCurrentStage()));
         holder.txtDeadline.setText(FontUtil.withDigits("Deadline: " + p.getDeadline()));
         holder.progress.setProgress(p.getOverall());
+
         holder.btnMore.setOnClickListener(v -> {
             if (listener != null) listener.onMoreClick(v, p);
         });
+
         holder.itemView.setOnCreateContextMenuListener((menu, v, info) -> {
             menu.setHeaderTitle(p.getName());
             new MenuInflater(v.getContext()).inflate(R.menu.menu_context_item, menu);

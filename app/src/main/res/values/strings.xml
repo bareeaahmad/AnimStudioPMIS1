@@ -101,4 +101,10 @@
     <string name="menu_complete_stage">Mark current stage complete</string>
     <string name="menu_toggle_done">Mark as done</string>
 
+    <!-- Options menu -->
+    <string name="menu_search">Search</string>
+    <string name="menu_sort">Sort A-Z</string>
+    <string name="menu_refresh">Refresh</string>
+    <string name="menu_about">About</string>
+
 </resources>
