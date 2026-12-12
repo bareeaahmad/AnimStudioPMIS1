@@ -18,9 +18,9 @@ public class HomeActivity extends AppCompatActivity {
                 startActivity(new Intent(HomeActivity.this, ProfileActivity.class)));
 
         // Module cards: demo message for now
-        setupModule(R.id.cardProjects, R.string.module_projects);
-        setupModule(R.id.cardTasks, R.string.module_tasks);
-        setupModule(R.id.cardTeam, R.string.module_team);
+        openWorkspace(R.id.cardProjects, 0);
+        openWorkspace(R.id.cardTasks, 1);
+        openWorkspace(R.id.cardTeam, 2);
         setupModule(R.id.cardSchedule, R.string.module_schedule);
         setupModule(R.id.cardReports, R.string.module_reports);
         setupModule(R.id.cardSettings, R.string.module_settings);
@@ -37,7 +37,13 @@ public class HomeActivity extends AppCompatActivity {
             Toast.makeText(HomeActivity.this, message, Toast.LENGTH_SHORT).show();
         });
     }
-
+    private void openWorkspace(int cardId, int tab) {
+        findViewById(cardId).setOnClickListener(v -> {
+            Intent intent = new Intent(HomeActivity.this, WorkspaceActivity.class);
+            intent.putExtra(WorkspaceActivity.EXTRA_TAB, tab);
+            startActivity(intent);
+        });
+    }
     private void setupProject(int cardId, int projectIndex) {
         findViewById(cardId).setOnClickListener(v -> {
             Intent intent = new Intent(HomeActivity.this, ProjectDetailActivity.class);

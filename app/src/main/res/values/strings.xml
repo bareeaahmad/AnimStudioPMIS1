@@ -90,4 +90,15 @@
     <string name="user_department">2D Animation</string>
     <string name="user_projects">3 projects</string>
 
+    <!-- Workspace -->
+    <string name="ws_title">Workspace</string>
+    <string name="empty_list">Nothing here yet</string>
+
+    <!-- Menus -->
+    <string name="menu_details">Details</string>
+    <string name="menu_delete">Delete</string>
+    <string name="menu_edit">Edit</string>
+    <string name="menu_complete_stage">Mark current stage complete</string>
+    <string name="menu_toggle_done">Mark as done</string>
+
 </resources>
