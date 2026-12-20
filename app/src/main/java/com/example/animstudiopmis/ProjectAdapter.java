@@ -63,6 +63,9 @@ public class ProjectAdapter extends RecyclerView.Adapter<ProjectAdapter.VH> {
                 });
             }
         });
+        holder.itemView.setOnClickListener(v -> {
+            if (listener != null) listener.onItemClick(p);
+        });
     }
 
     @Override

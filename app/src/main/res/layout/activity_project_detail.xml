@@ -251,7 +251,27 @@
                     app:trackThickness="8dp" />
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
+        <Button
+            android:id="@+id/btnCompleteStage"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:layout_marginTop="16dp"
+            android:backgroundTint="@color/app_primary"
+            android:fontFamily="@font/cocogoose"
+            android:text="@string/menu_complete_stage"
+            android:textColor="@color/app_on_primary"
+            android:textStyle="bold"
+            app:elevation="6dp" />
 
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:fontFamily="@font/cocogoose"
+            android:gravity="center"
+            android:text="@string/detail_hint"
+            android:textColor="@color/app_hint"
+            android:textSize="11sp" />
         <!-- Team -->
         <TextView
             android:layout_width="wrap_content"

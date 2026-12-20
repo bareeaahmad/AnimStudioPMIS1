@@ -89,9 +89,14 @@ public class WorkspaceActivity extends AppCompatActivity {
             Toast.makeText(this, sortAz ? "Sorted A-Z" : "Original order", Toast.LENGTH_SHORT).show();
             return true;
 
-        } else if (id == R.id.action_refresh) {
-            reloadAll();
-            Toast.makeText(this, "Refreshed", Toast.LENGTH_SHORT).show();
+        } else if (id == R.id.action_reminders) {
+            if (!ReminderHelper.canNotify(this)) {
+                Toast.makeText(this, "Please allow notifications for this app in phone settings",
+                        Toast.LENGTH_LONG).show();
+            } else {
+                int sent = ReminderHelper.checkDeadlines(this);
+                Toast.makeText(this, sent + " reminder(s) sent", Toast.LENGTH_SHORT).show();
+            }
             return true;
 
         } else if (id == R.id.action_about) {
@@ -140,12 +145,12 @@ public class WorkspaceActivity extends AppCompatActivity {
 
         if (tab == ItemsFragment.TYPE_PROJECTS) {
             DialogHelper.showInput(this, "New project",
-                    "Project name", null, "Deadline (e.g. Fri, 30 Jan)", null,
-                    (name, deadline) -> {
-                        db.insertProject(name, deadline.isEmpty() ? "Not set" : deadline);
+                    "Project name", null, null, null,
+                    (name, ignored) -> DialogHelper.pickDate(this, DateUtil.todayPlus(14), iso -> {
+                        db.insertProject(name, iso);
                         reloadAll();
                         Toast.makeText(this, "Project added", Toast.LENGTH_SHORT).show();
-                    });
+                    }));
 
         } else if (tab == ItemsFragment.TYPE_TASKS) {
             DialogHelper.showInput(this, "New task",

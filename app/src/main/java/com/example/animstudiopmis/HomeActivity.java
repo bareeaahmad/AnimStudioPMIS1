@@ -1,6 +1,8 @@
 package com.example.animstudiopmis;
 
+import android.Manifest;
 import android.content.Intent;
+import android.os.Build;
 import android.os.Bundle;
 import android.view.MenuItem;
 import android.view.View;
@@ -9,20 +11,33 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.activity.OnBackPressedCallback;
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.view.GravityCompat;
 import androidx.drawerlayout.widget.DrawerLayout;
+import androidx.work.ExistingPeriodicWorkPolicy;
+import androidx.work.PeriodicWorkRequest;
+import androidx.work.WorkManager;
 
 import com.google.android.material.appbar.MaterialToolbar;
 import com.google.android.material.navigation.NavigationView;
 import com.google.android.material.progressindicator.LinearProgressIndicator;
 
 import java.util.ArrayList;
+import java.util.concurrent.TimeUnit;
 
 public class HomeActivity extends AppCompatActivity {
 
     private DrawerLayout drawerLayout;
     private NavigationView navView;
+
+    private final ActivityResultLauncher<String> notificationPermission =
+            registerForActivityResult(new ActivityResultContracts.RequestPermission(), granted -> {
+                if (granted) {
+                    ReminderHelper.checkDeadlines(this);
+                }
+            });
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -58,6 +73,8 @@ public class HomeActivity extends AppCompatActivity {
         setupModule(R.id.cardSchedule, R.string.module_schedule);
         setupModule(R.id.cardReports, R.string.module_reports);
         setupModule(R.id.cardSettings, R.string.module_settings);
+
+        setupReminders();
     }
 
     @Override
@@ -65,9 +82,23 @@ public class HomeActivity extends AppCompatActivity {
         super.onResume();
         navView.setCheckedItem(R.id.nav_dashboard);
         loadProjects();
+        ReminderHelper.checkDeadlines(this);
     }
 
-    // Fills the banner and the assigned project cards from the database
+    // Daily background check + permission request (Android 13 and newer)
+    private void setupReminders() {
+        ReminderHelper.createChannel(this);
+
+        PeriodicWorkRequest work =
+                new PeriodicWorkRequest.Builder(DeadlineWorker.class, 24, TimeUnit.HOURS).build();
+        WorkManager.getInstance(this).enqueueUniquePeriodicWork(
+                "deadline_check", ExistingPeriodicWorkPolicy.KEEP, work);
+
+        if (Build.VERSION.SDK_INT >= 33 && !ReminderHelper.canNotify(this)) {
+            notificationPermission.launch(Manifest.permission.POST_NOTIFICATIONS);
+        }
+    }
+
     private void loadProjects() {
         LinearLayout container = findViewById(R.id.projectsContainer);
         TextView txtNoProjects = findViewById(R.id.txtNoProjects);
@@ -83,9 +114,20 @@ public class HomeActivity extends AppCompatActivity {
         }
         txtNoProjects.setVisibility(View.GONE);
 
-        Project first = projects.get(0);
-        txtBanner.setText(FontUtil.withDigits("Due soon: " + first.getName()
-                + " - " + first.getDeadline()));
+        // Banner: the unfinished project with the closest deadline
+        Project closest = null;
+        for (Project p : projects) {
+            if (p.getCurrentStage().equals("Completed")) continue;
+            if (closest == null || p.getDaysLeft() < closest.getDaysLeft()) {
+                closest = p;
+            }
+        }
+        if (closest == null) {
+            txtBanner.setText("All projects are completed");
+        } else {
+            String rel = DateUtil.relative(closest.getDaysLeft());
+            txtBanner.setText(FontUtil.withDigits("Due soon: " + closest.getName() + " - " + rel));
+        }
 
         int max = Math.min(3, projects.size());
         for (int i = 0; i < max; i++) {

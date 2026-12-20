@@ -7,7 +7,7 @@ import android.view.ViewGroup;
 import android.widget.PopupMenu;
 import android.widget.TextView;
 import android.widget.Toast;
-
+import android.content.Intent;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
@@ -61,6 +61,13 @@ public class ItemsFragment extends Fragment {
         if (type == TYPE_PROJECTS) {
             projectAdapter = new ProjectAdapter();
             projectAdapter.setListener(new ItemActionListener<Project>() {
+
+                @Override
+                public void onItemClick(Project item) {
+                    Intent intent = new Intent(requireContext(), ProjectDetailActivity.class);
+                    intent.putExtra("project_id", item.getId());
+                    startActivity(intent);
+                }
                 @Override
                 public void onMoreClick(View anchor, Project item) {
                     showProjectPopup(anchor, item);
@@ -99,6 +106,7 @@ public class ItemsFragment extends Fragment {
                 @Override
                 public void onContextAction(int menuItemId, Member item) {
                     handleMemberContext(menuItemId, item);
+
                 }
             });
             recycler.setAdapter(memberAdapter);
@@ -182,12 +190,13 @@ public class ItemsFragment extends Fragment {
         popup.setOnMenuItemClickListener(item -> {
             if (item.getItemId() == R.id.action_edit) {
                 DialogHelper.showInput(requireContext(), "Edit project",
-                        "Project name", p.getName(), "Deadline", p.getDeadline(),
-                        (name, deadline) -> {
-                            db().updateProject(p.getId(), name, deadline);
-                            loadData();
-                            toast("Project updated");
-                        });
+                        "Project name", p.getName(), null, null,
+                        (name, ignored) -> DialogHelper.pickDate(requireContext(),
+                                p.getDeadlineIso(), iso -> {
+                                    db().updateProject(p.getId(), name, iso);
+                                    loadData();
+                                    toast("Project updated");
+                        }));
             } else if (item.getItemId() == R.id.action_complete_stage) {
                 db().completeCurrentStage(p.getId());
                 loadData();
