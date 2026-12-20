@@ -1,12 +1,14 @@
 # ANIMORA STUDIO - Project Management Information System (Android)
 
 A mobile app for an animation studio where employees log in, see their assigned projects, and track production progress (Script, Storyboard, Animation, Editing).
-Built for the **Mobile App Development** course assignment (Common Screens).
+Built in **Java + XML** with Android Studio for the **Mobile App Development** course.
 
-**Student:** _your name and ID_
-**Language / Tools:** Java + XML, Android Studio
+**Student:** Bareea Ahmad (24-arid-1018)
 
----
+| Assignment | Content |
+|---|---|
+| Assignment 2 | Common screens: Splash, Login, Register, Forgot/Reset Password, Home, Profile |
+| **Assignment 3** | **Adapters, SQLite data source, menus, tabs and navigation drawer** (added on top of Assignment 2) |
 
 ## Demo Login
 
@@ -15,81 +17,80 @@ Built for the **Mobile App Development** course assignment (Common Screens).
 | Email | `admin@animora.com` |
 | Password | `123456` |
 
-Authentication is **simulated locally** with hardcoded values. No backend is used.
+Authentication is simulated locally (hardcoded). Password recovery is simulated: after the message, the app opens the Reset Password screen as the email link would.
 
 ---
 
-## Implemented Screens
+## Assignment 3: New Features
 
-| # | Screen | Features |
+### Data source: SQLite (internal database)
+`DatabaseHelper` creates a local database `animora.db` with three tables, filled with starter data on first launch:
+
+| Table | Columns |
+|---|---|
+| `projects` | id, name, script, storyboard, animation, editing (progress %), deadline |
+| `tasks` | id, title, project_id, done |
+| `members` | id, name, role, project_id |
+
+Full CRUD is implemented: add (+ button), read (lists), update (edit, mark done, complete stage) and delete. Data survives closing the app.
+
+### Adapters
+Custom `RecyclerView.Adapter` classes display the database rows as cards:
+`ProjectAdapter` (progress bars), `TaskAdapter` (done tasks are crossed out) and `MemberAdapter`.
+
+### Menus
+
+| Menu | How to open | Actions |
 |---|---|---|
-| 1 | **Splash** | Logo and app name, opens Login automatically after 2.5 seconds |
-| 2 | **Login** | Email and password fields, Login, Register and Forgot Password |
-| 3 | **Register** | Full name, email, password and confirm password with validation |
-| 4 | **Forgot Password** | Email input and a simulated recovery message |
-| 5 | **Reset Password** | New password and confirm password with validation |
-| 6 | **Home** | Module cards in a grid (Projects, Tasks, Team, Schedule, Reports, Settings) and assigned project cards with progress bars |
-| 7 | **Profile** | User information and Logout |
-| + | **Project Detail** | Per-stage progress (Script, Storyboard, Animation, Editing), overall progress and the assigned team |
+| **Options menu** (toolbar) | Top bar of the Workspace | Search (live filter), Sort A-Z, Refresh, About, Logout |
+| **Popup menu** | The three dots on a card | Projects: Edit, Complete current stage. Tasks: Mark done, Edit. Team: Edit |
+| **Context menu** | Long-press a card | Details, Delete (with confirmation) |
+
+### Tab navigation
+The **Workspace** screen uses `TabLayout` + `ViewPager2` with three swipeable tabs: **Projects**, **Tasks**, **Team**. One reusable `ItemsFragment` serves all tabs. A floating **+** button adds an item to the current tab.
+
+### Navigation drawer
+The **Home** screen has a toolbar with a menu icon that opens a navigation drawer: Dashboard, Projects, Tasks, Team, My Profile and Logout.
+
+### Home and Project Detail now read from the database
+Home shows the first assigned projects and a "Due soon" banner from the database. Tapping a project opens the Project Detail screen with stage progress and the project's real team.
 
 ---
 
 ## Navigation Flow
 
 ```
-Splash
-  |
-  v
-Login ----------------> Register --------> (back to Login)
-  |
-  |------------------> Forgot Password --> Reset Password --> (back to Login)
-  |
-  v  (correct credentials)
-Home -----------------> Project Detail --> (back to Home)
-  |
-  v
-Profile --> Logout --> Login
+Splash --> Login --> Register --> (back to Login)
+             |
+             |--> Forgot Password --> Reset Password --> (back to Login)
+             |
+             v  (correct credentials)
+           Home (toolbar + Navigation Drawer)
+             |-- Drawer: Dashboard | Projects | Tasks | Team | Profile | Logout
+             |-- Project card ------> Project Detail (progress + team)
+             |-- Projects / Tasks / Team --> Workspace (Tabs: Projects | Tasks | Team)
+             |        |-- Options menu (Search, Sort, Refresh, About, Logout)
+             |        |-- Popup menu (three dots on a card)
+             |        |-- Context menu (long-press a card)
+             |        '-- + button (add item)
+             '-- Profile --> Logout --> Login
 ```
 
-All screens are connected with **explicit Intents**.
-Logout clears the back stack, so the Back button cannot return to Home after logging out.
+All screens are connected with explicit Intents.
 
 ---
 
-## Technical Requirements Covered
-
-| Requirement | Where it is used |
-|---|---|
-| Default and alternative resources | `strings.xml` for all text, `colors.xml` and `colors.xml (night)` for light and dark mode |
-| LinearLayout | Login, Register, Forgot Password, Reset Password, Profile |
-| GridLayout | Home module cards (2 columns) |
-| ConstraintLayout | Splash screen |
-| Text, email and password inputs | `textPersonName`, `textEmailAddress` and `textPassword` (with show/hide eye icon) |
-| Button clicks and validation | Required fields, valid email format, minimum 6-character password, matching passwords |
-| Explicit Intents | Navigation between all Activities |
-| Consistent interface | Shared palette, fonts, rounded cards and boho-style backgrounds on all screens |
-
-### Validation rules
-- Fields cannot be empty
-- Email must be a valid format
-- Password must be at least 6 characters
-- Password and confirm password must match
-
----
+## Assignment 2 Features (still working)
+- Splash, Login, Register, Forgot Password, Reset Password, Home and Profile screens
+- LinearLayout, GridLayout and ConstraintLayout
+- Input validation, strings.xml, night-mode colors, consistent boho-style design
 
 ## Notes
-
-- **Password recovery is simulated.** No email is sent. After the confirmation message, the app opens the Reset Password screen, as the link in a real email would.
-- **Demo data:** project names, progress and team members are hardcoded.
-- **Only the employee view** is implemented. A manager view is planned as future work.
-- Module cards other than Projects show a "coming soon" message.
-- Fonts: **Super Sunkissed** (titles) and **Cocogoose Pro trial** (labels, non-commercial use).
-
----
+- Only the employee view is implemented. A manager view is future work.
+- Schedule, Reports and Settings cards show a "coming soon" message.
+- Fonts: Super Sunkissed (titles) and Cocogoose Pro trial (non-commercial use).
 
 ## How to Run
-
-1. Clone this repository and open it in Android Studio.
-2. Wait for Gradle sync to finish.
-3. Run the app on an emulator or a real phone with USB debugging enabled.
-4. Log in with the demo account above.
+1. Clone the repository and open it in Android Studio.
+2. Wait for Gradle sync, then run on an emulator or a phone with USB debugging.
+3. Log in with the demo account above.

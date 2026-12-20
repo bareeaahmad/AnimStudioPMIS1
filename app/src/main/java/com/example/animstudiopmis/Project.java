@@ -4,7 +4,7 @@ public class Project {
     private long id;
     private String name;
     private int script, storyboard, animation, editing;
-    private String deadline;
+    private String deadline; // stored as yyyy-MM-dd
 
     public Project(long id, String name, int script, int storyboard,
                    int animation, int editing, String deadline) {
@@ -23,10 +23,16 @@ public class Project {
     public int getStoryboard() { return storyboard; }
     public int getAnimation() { return animation; }
     public int getEditing() { return editing; }
-    public String getDeadline() { return deadline; }
+
+    // Nice text for the screen, e.g. "Fri, 19 Dec 2026"
+    public String getDeadline() { return DateUtil.pretty(deadline); }
+
+    // Raw stored date, e.g. "2026-12-19"
+    public String getDeadlineIso() { return deadline; }
+
+    public int getDaysLeft() { return DateUtil.daysUntil(deadline); }
 
     public void setName(String name) { this.name = name; }
-    public void setDeadline(String deadline) { this.deadline = deadline; }
 
     public int getOverall() {
         return (script + storyboard + animation + editing) / 4;

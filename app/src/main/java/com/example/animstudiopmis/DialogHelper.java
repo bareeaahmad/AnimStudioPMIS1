@@ -4,7 +4,11 @@ import android.content.Context;
 import android.text.InputType;
 import android.widget.EditText;
 import android.widget.LinearLayout;
-
+import android.app.DatePickerDialog;
+import java.text.SimpleDateFormat;
+import java.util.Calendar;
+import java.util.Date;
+import java.util.Locale;
 import androidx.appcompat.app.AlertDialog;
 
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
@@ -77,5 +81,23 @@ public class DialogHelper {
                 .setMessage(message)
                 .setPositiveButton("OK", null)
                 .show();
+    }
+    public interface DateCallback {
+        void onPicked(String isoDate);
+    }
+
+    public static void pickDate(Context context, String currentIso, DateCallback callback) {
+        Calendar c = Calendar.getInstance();
+        try {
+            if (currentIso != null) {
+                Date d = new SimpleDateFormat("yyyy-MM-dd", Locale.US).parse(currentIso);
+                if (d != null) c.setTime(d);
+            }
+        } catch (Exception ignored) {
+        }
+        new DatePickerDialog(context, (view, year, month, day) -> {
+            String iso = String.format(Locale.US, "%04d-%02d-%02d", year, month + 1, day);
+            callback.onPicked(iso);
+        }, c.get(Calendar.YEAR), c.get(Calendar.MONTH), c.get(Calendar.DAY_OF_MONTH)).show();
     }
 }

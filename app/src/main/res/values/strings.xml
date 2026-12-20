@@ -107,4 +107,7 @@
     <string name="menu_refresh">Refresh</string>
     <string name="menu_about">About</string>
 
+    <string name="detail_hint">Tip: tap a stage to set its progress</string>
+    <string name="menu_reminders">Check deadlines now</string>
+
 </resources>

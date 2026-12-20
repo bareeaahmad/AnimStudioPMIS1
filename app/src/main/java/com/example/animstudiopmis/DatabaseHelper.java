@@ -11,7 +11,7 @@ import java.util.ArrayList;
 public class DatabaseHelper extends SQLiteOpenHelper {
 
     private static final String DB_NAME = "animora.db";
-    private static final int DB_VERSION = 1;
+    private static final int DB_VERSION = 2;
     private static DatabaseHelper instance;
 
     public static synchronized DatabaseHelper getInstance(Context context) {
@@ -47,10 +47,10 @@ public class DatabaseHelper extends SQLiteOpenHelper {
 
     // ---------- Starter data (runs only the first time) ----------
     private void seed(SQLiteDatabase db) {
-        long p1 = addProject(db, "Moonlight Express", 100, 100, 45, 15, "Fri, 19 Dec");
-        long p2 = addProject(db, "Little Dino Diaries", 100, 55, 5, 0, "Mon, 5 Jan");
-        long p3 = addProject(db, "Neon Samurai Pilot", 100, 100, 100, 40, "Wed, 24 Dec");
-        long p4 = addProject(db, "Cloud Kingdom Short", 60, 0, 0, 0, "Fri, 30 Jan");
+        long p1 = addProject(db, "Moonlight Express", 100, 100, 45, 15, DateUtil.todayPlus(2));
+        long p2 = addProject(db, "Little Dino Diaries", 100, 55, 5, 0, DateUtil.todayPlus(14));
+        long p3 = addProject(db, "Neon Samurai Pilot", 100, 100, 100, 40, DateUtil.todayPlus(1));
+        long p4 = addProject(db, "Cloud Kingdom Short", 60, 0, 0, 0, DateUtil.todayPlus(45));
 
         addTask(db, "Animate train arrival scene", p1, 0);
         addTask(db, "Record voice-over lines", p1, 1);
@@ -254,6 +254,16 @@ public class DatabaseHelper extends SQLiteOpenHelper {
 
         ContentValues v = new ContentValues();
         v.put(column, 100);
+        getWritableDatabase().update("projects", v, "id = ?", new String[]{String.valueOf(id)});
+    }
+
+    public void updateStage(long id, String column, int value) {
+        if (!column.equals("script") && !column.equals("storyboard")
+                && !column.equals("animation") && !column.equals("editing")) {
+            return;
+        }
+        ContentValues v = new ContentValues();
+        v.put(column, value);
         getWritableDatabase().update("projects", v, "id = ?", new String[]{String.valueOf(id)});
     }
 }
